@@ -55,7 +55,7 @@ header.solid.inv{background:rgba(239,234,223,.82)}
 #skip-intro{position:fixed;bottom:max(24px,env(safe-area-inset-bottom,0px));left:24px;z-index:95;padding:10px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:opacity .4s}
 #skip-intro:hover{background:rgba(255,255,255,.18)}
 body.ready #skip-intro{opacity:0;pointer-events:none;visibility:hidden}
-.field-poster,.brand-logo-frame,.brand-app{cursor:pointer}
+.brand-logo-frame,.brand-app{cursor:pointer}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700}
 /* مكان شعارك: استبدل الدائرة بصورة أو SVG */
@@ -1296,21 +1296,20 @@ function tick(ts){
 /* ===== فتح المجال كواجهة مستقلة بملء الشاشة ===== */
 const fieldView=$('#field-view'),fieldBody=$('#field-body');
 const CARD_IDS={posters:'#choose-posters',identities:'#choose-identities',products:'#choose-products',other:'#choose-other'};
-let fieldList=W,fieldReturn=null;
+let fieldReturn=null;
 function brandWork(i,key){const b=B[i],cfg=BRAND_SHOWCASE[b.t]||{};
   const keys=[...new Set([cfg.logo,...(cfg.apps||[]),...b.imgs].filter(k=>k&&IMG[k]))];
   return [{t:b.t,imgs:keys.map(k=>IMG[k].src),info:[['عن الهوية',b.d]]},Math.max(0,keys.indexOf(key))]}
 function openFromField(el,x,y){
-  if(el.dataset.fieldPoster!==undefined){const w=fieldList[+el.dataset.fieldPoster];if(w)openM(w,x,y);return}
   const [w,start]=brandWork(+el.dataset.brand,el.dataset.key);openM(w,x,y,start)}
-fieldBody.addEventListener('click',e=>{const el=e.target.closest('[data-field-poster],[data-brand]');if(el)openFromField(el,e.clientX||innerWidth/2,e.clientY||innerHeight/2)});
-fieldBody.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest('[data-field-poster],[data-brand]');if(!el)return;e.preventDefault();const r=el.getBoundingClientRect();openFromField(el,r.left+r.width/2,r.top+r.height/2)});
+fieldBody.addEventListener('click',e=>{const el=e.target.closest('[data-brand]');if(el)openFromField(el,e.clientX||innerWidth/2,e.clientY||innerHeight/2)});
+fieldBody.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest('[data-brand]');if(!el)return;e.preventDefault();const r=el.getBoundingClientRect();openFromField(el,r.left+r.width/2,r.top+r.height/2)});
 function openField(kind){
   if(!fieldView.classList.contains('on'))fieldReturn=document.activeElement;
   document.querySelectorAll('.showcase-card').forEach(c=>c.setAttribute('aria-expanded','false'));
   if(CARD_IDS[kind])$(CARD_IDS[kind]).setAttribute('aria-expanded','true');
   const isIdentities=kind==='identities';
-  const LIST=FIELDS[kind]||W;fieldList=LIST;
+  const LIST=FIELDS[kind]||W;
   $('#field-title').textContent=TITLES[kind]||TITLES.identities;
   fieldView.style.background=isIdentities?'#090b12':'#0b1024';
   fieldBody.className=isIdentities?'field-body identities':'field-body posters';
@@ -1334,7 +1333,7 @@ function openField(kind){
         </article>`;
       }).join('')}</div>`;
   }else{
-    fieldBody.innerHTML=`<div class="field-track">${LIST.map((w,i)=>`<figure class="field-poster" data-field-poster="${i}" data-cur="عرض" tabindex="0" role="button" aria-label="عرض ${w.t}"><div class="field-poster-art" style="--ar:${w.ar}"><img src="${w.imgs[0]}" alt="${w.t}" loading="lazy" decoding="async"></div><figcaption>${w.t}<span>${w.g||'بوستر رياضي'}</span></figcaption></figure>`).join('')}</div>`;
+    fieldBody.innerHTML=`<div class="field-track">${LIST.map((w,i)=>`<figure class="field-poster"><div class="field-poster-art" style="--ar:${w.ar}"><img src="${w.imgs[0]}" alt="${w.t}" loading="lazy" decoding="async"></div><figcaption>${w.t}<span>${w.g||'بوستر رياضي'}</span></figcaption></figure>`).join('')}</div>`;
   }
   fieldBody.scrollTop=0;fieldBody.scrollLeft=0;
   fieldView.classList.add('on');fieldView.setAttribute('aria-hidden','false');
