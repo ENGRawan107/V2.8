@@ -55,7 +55,6 @@ header.solid.inv{background:rgba(239,234,223,.82)}
 #skip-intro{position:fixed;bottom:max(24px,env(safe-area-inset-bottom,0px));left:24px;z-index:95;padding:10px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:opacity .4s}
 #skip-intro:hover{background:rgba(255,255,255,.18)}
 body.ready #skip-intro{opacity:0;pointer-events:none;visibility:hidden}
-.brand-logo-frame,.brand-app{cursor:pointer}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700}
 /* مكان شعارك: استبدل الدائرة بصورة أو SVG */
@@ -1297,13 +1296,6 @@ function tick(ts){
 const fieldView=$('#field-view'),fieldBody=$('#field-body');
 const CARD_IDS={posters:'#choose-posters',identities:'#choose-identities',products:'#choose-products',other:'#choose-other'};
 let fieldReturn=null;
-function brandWork(i,key){const b=B[i],cfg=BRAND_SHOWCASE[b.t]||{};
-  const keys=[...new Set([cfg.logo,...(cfg.apps||[]),...b.imgs].filter(k=>k&&IMG[k]))];
-  return [{t:b.t,imgs:keys.map(k=>IMG[k].src),info:[['عن الهوية',b.d]]},Math.max(0,keys.indexOf(key))]}
-function openFromField(el,x,y){
-  const [w,start]=brandWork(+el.dataset.brand,el.dataset.key);openM(w,x,y,start)}
-fieldBody.addEventListener('click',e=>{const el=e.target.closest('[data-brand]');if(el)openFromField(el,e.clientX||innerWidth/2,e.clientY||innerHeight/2)});
-fieldBody.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest('[data-brand]');if(!el)return;e.preventDefault();const r=el.getBoundingClientRect();openFromField(el,r.left+r.width/2,r.top+r.height/2)});
 function openField(kind){
   if(!fieldView.classList.contains('on'))fieldReturn=document.activeElement;
   document.querySelectorAll('.showcase-card').forEach(c=>c.setAttribute('aria-expanded','false'));
@@ -1321,11 +1313,11 @@ function openField(kind){
         const apps=(cfg.apps||[]).map((key,j)=>{
           const m=IMG[key];if(!m)return '';
           const wide=m.ar>=1.75;
-          return `<figure class="brand-app${wide?' wide':''}" style="--app-ar:${m.ar}" data-brand="${i}" data-key="${key}" data-cur="عرض" tabindex="0" role="button" aria-label="عرض تطبيق من هوية ${b.t}"><img src="${m.src}" alt="تطبيق من هوية ${b.t}" loading="lazy" decoding="async"></figure>`;
+          return `<figure class="brand-app${wide?' wide':''}" style="--app-ar:${m.ar}"><img src="${m.src}" alt="تطبيق من هوية ${b.t}" loading="lazy" decoding="async"></figure>`;
         }).join('');
         const palette=(cfg.palette||[cfg.bg||'#111111',cfg.fg||'#ffffff',cfg.ac||'#aaaaaa']).map(c=>`<i style="--swatch:${c}" title="${c}"></i>`).join('');
         return `<article class="brand-card" style="--brand-bg:${cfg.bg||'#111111'};--brand-fg:${cfg.fg||'#ffffff'};--brand-accent:${cfg.ac||'#aaaaaa'}">
-          <div class="brand-card-top"><div class="brand-logo-frame" style="--logo-ar:${logo?.ar||1}" data-brand="${i}" data-key="${cfg.logo||b.imgs[0]}" data-cur="عرض" tabindex="0" role="button" aria-label="عرض شعار ${b.t}"><img src="${logo?.src||''}" alt="الشعار الرئيسي لهوية ${b.t}" loading="lazy" decoding="async"></div>
+          <div class="brand-card-top"><div class="brand-logo-frame" style="--logo-ar:${logo?.ar||1}"><img src="${logo?.src||''}" alt="الشعار الرئيسي لهوية ${b.t}" loading="lazy" decoding="async"></div>
             <div class="brand-card-title"><div class="brand-card-meta"><span>BRAND IDENTITY</span><span>${String(i+1).padStart(2,'0')} / ${String(B.length).padStart(2,'0')}</span></div><p>الهوية البصرية</p><h3 dir="${/[\u0600-\u06FF]/.test(b.t)?'rtl':'ltr'}">${b.t}</h3><span class="brand-card-desc">${b.d}</span></div>
           </div>
           <div class="brand-card-foot"><div class="brand-palette"><span>COLOR SYSTEM</span><div>${palette}</div></div><span class="brand-mark-label">PRIMARY MARK <b>↗</b></span></div>
