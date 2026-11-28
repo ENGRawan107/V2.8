@@ -984,6 +984,35 @@ nav a:hover::after{width:100%}
   .archive-continuum::before,.archive-continuum::after{animation:none !important}
 }
 
+
+/* ===== قسم التواصل ===== */
+.contact .ct-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 clamp(22px,3vw,36px);font-size:12px;letter-spacing:.28em;color:var(--mute)}
+.contact .ct-eyebrow::after{content:"";width:48px;height:1px;background:var(--line)}
+.contact .ct-eyebrow span{color:var(--cream)}
+.contact h2{font-size:clamp(2.6rem,7.4vw,7rem);line-height:1.08;letter-spacing:-.04em;max-width:none;margin:0}
+.contact h2 em{font-style:normal;color:#7d8cff}
+.contact .ct-sub{margin:clamp(18px,2.4vw,28px) 0 0;max-width:46ch;font-size:clamp(15px,1.5vw,19px);line-height:1.8;color:var(--mute)}
+.contact .ct-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(40px,6vw,72px)}
+.contact .ct-card{display:flex;align-items:center;gap:16px;padding:clamp(18px,2.2vw,28px);border:1px solid var(--line);border-radius:22px;background:rgba(239,234,223,.03);transition:border-color .3s,background .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.contact .ct-card:hover{border-color:rgba(239,234,223,.35);background:rgba(239,234,223,.06);transform:translateY(-3px)}
+.contact .ct-main{flex:1;min-width:0;display:flex;align-items:center;gap:18px}
+.contact .ct-ico{flex:0 0 auto;display:grid;place-items:center;width:clamp(52px,5vw,64px);aspect-ratio:1;border-radius:18px;background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(23,48,240,.35)}
+.contact .wa .ct-ico{background:#25d366;color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.3)}
+.contact .ct-ico svg{width:52%;height:52%}
+.contact .ct-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.contact .ct-label{font-size:13px;color:var(--mute)}
+.contact .ct-val{font-size:clamp(1.1rem,1.9vw,1.6rem);font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere;text-align:right}
+.contact .ct-copy{flex:0 0 auto;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--cream);font-size:13px;transition:background .3s,color .3s,border-color .3s}
+.contact .ct-copy:hover{background:var(--cream);color:var(--ink)}
+.contact .ct-copy.done{background:#2bd47d;border-color:#2bd47d;color:#07080f}
+.contact .ct-links{display:flex;gap:28px;flex-wrap:wrap;margin:clamp(44px,6vw,72px) 0 28px;font-size:15px}
+.contact .ct-links a{color:var(--mute);transition:color .3s}
+.contact .ct-links a:hover{color:var(--cream)}
+.contact .ct-links b{color:var(--cream)}
+.contact .ct-links a:last-child{margin-inline-start:auto}
+@media(max-width:820px){.contact .ct-row{grid-template-columns:1fr}}
+@media(max-width:520px){.contact .ct-card{gap:10px;padding:16px}.contact .ct-main{gap:12px}.contact .ct-ico{width:46px;border-radius:14px}.contact .ct-val{font-size:clamp(14px,4.1vw,17px);white-space:nowrap;overflow-wrap:normal}.contact .ct-copy{padding:6px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.contact .ct-card{transition:none}}
 </style>
 </head>
 <body>
@@ -1075,9 +1104,20 @@ nav a:hover::after{width:100%}
 </section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <h2>للتعاون والمشاريع تفضل بالتواصل</h2>
-  <div class="row"><a class="mail" href="mailto:majeddh27@gmail.com">majeddh27@gmail.com</a><a class="mag" id="mg" href="mailto:majeddh27@gmail.com">راسلني</a></div>
-  <div class="links"><a href="https://x.com/majed_GR" target="_blank" rel="noopener">@majed_GR</a><a href="#top">للأعلى</a></div>
+  <p class="ct-eyebrow"><span>CONTACT</span> / تواصل</p>
+  <h2>لديك مشروع؟<br><em>لنصنعه معًا.</em></h2>
+  <p class="ct-sub">متاح لتصميم الهويات البصرية والبوسترات الرياضية. شاركني فكرتك وسأعود إليك في أقرب وقت.</p>
+  <div class="ct-row">
+    <div class="ct-card">
+      <a class="ct-main" href="mailto:majeddh27@gmail.com"><span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ct-txt"><span class="ct-label">البريد الإلكتروني</span><span class="ct-val" dir="ltr">majeddh27@gmail.com</span></span></a>
+      <button class="ct-copy" type="button" data-copy="majeddh27@gmail.com" aria-live="polite">نسخ</button>
+    </div>
+    <div class="ct-card wa">
+      <a class="ct-main" href="https://wa.me/966502430502" target="_blank" rel="noopener"><span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91a9.85 9.85 0 0 0-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg></span><span class="ct-txt"><span class="ct-label">واتساب</span><span class="ct-val" dir="ltr">050 243 0502</span></span></a>
+      <button class="ct-copy" type="button" data-copy="0502430502" aria-live="polite">نسخ</button>
+    </div>
+  </div>
+  <div class="ct-links"><a href="https://x.com/majed_GR" target="_blank" rel="noopener"><b>X</b> <span dir="ltr">@majed_GR</span></a><a href="#top">العودة للأعلى <span aria-hidden="true">↑</span></a></div>
   <footer>© 2026 ماجد الحربي. جميع الحقوق محفوظة.</footer>
 </div></section>
 </main>
@@ -1275,6 +1315,9 @@ $('#choose-posters').addEventListener('click',()=>showPortfolio('posters'));
 $('#choose-identities').addEventListener('click',()=>showPortfolio('identities'));
 $('#choose-products').addEventListener('click',()=>showPortfolio('products'));
 $('#choose-other').addEventListener('click',()=>showPortfolio('other'));
+document.querySelectorAll('.ct-copy').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy;
+  try{await navigator.clipboard.writeText(v)}catch(_){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
+  b.textContent='تم النسخ ✓';b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='نسخ';b.classList.remove('done')},2000)}));
 $('#enter').addEventListener('click',e=>{e.preventDefault();$('#showcase').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 document.querySelectorAll('header nav a[data-field]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showPortfolio(link.dataset.field)}));
 /* ===== المؤشر + السرعة ===== */
@@ -1285,12 +1328,10 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;mx=e.clientX/innerW
   if(el&&!mEl.classList.contains('on')){cl.textContent=el.dataset.cur;cur.classList.add('expand')}else cur.classList.remove('expand')});
 
 /* ===== حلقة الحركة ===== */
-const hd=$('#hd'),about=$('#about'),mg=$('#mg');let mox=0,moy=0;
+const hd=$('#hd'),about=$('#about');
 function tick(ts){
   const vh=innerHeight;
-  if(FINE){cx+=(tx-cx)*.25;cy+=(ty-cy)*.25;cur.style.transform=`translate(${cx}px,${cy}px)`;
-    const r=mg.getBoundingClientRect(),bx=r.left+r.width/2-mox,by=r.top+r.height/2-moy,d=Math.hypot(tx-bx,ty-by);
-    mox+=((d<190?(tx-bx)*.38:0)-mox)*.15;moy+=((d<190?(ty-by)*.38:0)-moy)*.15;mg.style.transform=`translate(${mox}px,${moy}px)`}
+  if(FINE){cx+=(tx-cx)*.25;cy+=(ty-cy)*.25;cur.style.transform=`translate(${cx}px,${cy}px)`}
   heroTick();
   const ar=about.getBoundingClientRect();hd.classList.toggle('inv',ar.top<40&&ar.bottom>40);
   hd.classList.toggle('solid',hero.getBoundingClientRect().bottom<90);
